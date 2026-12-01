@@ -14,11 +14,12 @@ Use `list_live_call_action_types` to see the types that can be created and the s
 | Type | Use | Settings the tool checks |
 | --- | --- | --- |
 | `TRANSFER_CALL` | Send the caller to a person or another number | A description, at least one destination (phone number and description each), a ring time of 5 to 120 seconds |
-| `HANG_UP` | End the call under precise conditions | A description, the minimum number of attempts (1 to 5), the call status to record |
+| `HANG_UP` | End the call under precise conditions | A description, the call status to record |
 | `WAIT` | Pause the agent (hold, or a phone menu that is still talking) | A description |
 | `DTMF` | Press keypad tones, to move through a phone menu | A description |
 
 - A standard agent has at most one `HANG_UP`, one `WAIT` and one `DTMF`. Change the existing one with `update_live_call_action`.
+- Without an active `HANG_UP`, the agent still ends calls, with a generic rule. Add one, with its description saying when to hang up, to control it. On a flow agent, link an active `HANG_UP` global node to each step that needs it.
 - A new action is created switched off. The user switches it on in the Volubile app. Say so in the hand-over.
 - A transfer with no time range on any day is always available. As soon as one day has a range, every other day is closed. Ask for the days and the hours (`HH:mm`, end after start, two time ranges per day at most) and put them in, for the action and for each destination.
 - Phone numbers are in international format, like `+33612345678`. A transfer over a phone connection (SIP) can only use a connection that already exists in the workspace.
