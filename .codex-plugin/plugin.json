@@ -19,8 +19,8 @@
     "logo": "./assets/icon.png",
     "websiteURL": "https://volubile.ai",
     "supportURL": "https://support.volubile.ai",
-    "privacyPolicyURL": "https://volubile.ai/legals#data-protection",
-    "termsOfServiceURL": "https://volubile.blob.core.windows.net/volubile/documents/cgu_cgv_volubile_fr.pdf",
+    "privacyPolicyURL": "https://www.volubile.ai/en/legals#data-protection",
+    "termsOfServiceURL": "https://volubile.blob.core.windows.net/volubile/documents/cgu_cgv_volubile_en.pdf",
     "defaultPrompt": [
       "List my agent's calls from yesterday and flag the ones that went wrong.",
       "Show me the prompt of my agent and suggest improvements."
