@@ -18,13 +18,16 @@ This repository is public. Everything in it is published in the Claude directory
    git grep -nIiE 'secret|token|passw|api[_-]?key|bearer|private key|client_id|preprod|localhost|127\.0\.0\.1|@volubile\.ai|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-'
    ```
 
-3. Run `claude plugin validate .` and fix what it reports.
+3. Run `claude plugin validate volubile` and fix what it reports.
 
 ## Layout
 
-- `.claude-plugin/plugin.json`: the Claude manifest.
-- `.codex-plugin/plugin.json`: the OpenAI manifest, for ChatGPT and Codex.
-- `.mcp.json`: the server both manifests point at.
-- `skills/volubile/`: the skill, written for customers (Admin, Editor or Viewer of a Volubile workspace).
+The plugin lives in `volubile/`, the folder submitted to the directories. This file stays outside it: the Claude directory refuses instruction files inside a plugin.
 
-Raise `version` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `metadata.version` in `skills/volubile/SKILL.md` on every release.
+- `volubile/.claude-plugin/plugin.json`: the Claude manifest, with the listing icon `volubile/.claude-plugin/icon.png`.
+- `volubile/.codex-plugin/plugin.json`: the OpenAI manifest, for ChatGPT and Codex.
+- `volubile/.mcp.json`: the server both manifests point at.
+- `volubile/skills/volubile/`: the skill, written for customers (Admin, Editor or Viewer of a Volubile workspace).
+- `volubile/README.md`: the listing description shown in the Claude directory.
+
+Raise `version` in `volubile/.claude-plugin/plugin.json`, `volubile/.codex-plugin/plugin.json` and `metadata.version` in `volubile/skills/volubile/SKILL.md` on every release.
