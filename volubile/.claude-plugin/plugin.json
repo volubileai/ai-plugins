@@ -11,5 +11,8 @@
   "repository": "https://github.com/volubileai/ai-plugins",
   "license": "MIT",
   "supportUrl": "https://support.volubile.ai",
-  "privacyPolicyUrl": "https://www.volubile.ai/en/legals#data-protection"
+  "privacyPolicyUrl": "https://www.volubile.ai/en/legals#data-protection",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://docs.volubile.ai/en",
+  "termsOfServiceUrl": "https://volubile.blob.core.windows.net/volubile/documents/cgu_cgv_volubile_en.pdf"
 }
