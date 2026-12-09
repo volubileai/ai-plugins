@@ -1,7 +1,7 @@
 {
   "name": "volubile",
   "displayName": "Volubile",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Inspect calls and manage your Volubile voice agents from Claude: call logs, prompts, actions and knowledge sources.",
   "author": {
     "name": "Volubile",
@@ -13,6 +13,6 @@
   "supportUrl": "https://support.volubile.ai",
   "privacyPolicyUrl": "https://www.volubile.ai/en/legals#data-protection",
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://docs.volubile.ai/en",
+  "documentationUrl": "https://docs.volubile.ai/en/mcp/overview",
   "termsOfServiceUrl": "https://volubile.blob.core.windows.net/volubile/documents/cgu_cgv_volubile_en.pdf"
 }

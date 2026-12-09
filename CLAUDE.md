@@ -19,15 +19,19 @@ This repository is public. Everything in it is published in the Claude directory
    ```
 
 3. Run `claude plugin validate volubile` and fix what it reports.
+4. Run `diff -r volubile/skills openai/skills`: it must print nothing.
 
 ## Layout
 
-The plugin lives in `volubile/`, the folder submitted to the directories. This file stays outside it: the Claude directory refuses instruction files inside a plugin.
+Each directory gets its own folder. The Claude directory refuses a folder that holds another tool's manifest or an instruction file, so this file and the OpenAI manifest stay outside `volubile/`.
 
-- `volubile/.claude-plugin/plugin.json`: the Claude manifest, with the listing icon `volubile/.claude-plugin/icon.png`.
-- `volubile/.codex-plugin/plugin.json`: the OpenAI manifest, for ChatGPT and Codex.
-- `volubile/.mcp.json`: the server both manifests point at.
-- `volubile/skills/volubile/`: the skill, written for customers (Admin, Editor or Viewer of a Volubile workspace).
-- `volubile/README.md`: the listing description shown in the Claude directory.
+- `volubile/`: the plugin submitted to the Claude directory.
+  - `.claude-plugin/plugin.json`: the Claude manifest, with the listing icon `.claude-plugin/icon.png`.
+  - `.mcp.json`: the server.
+  - `skills/volubile/`: the skill, written for customers (Admin, Editor or Viewer of a Volubile workspace).
+  - `README.md`: the listing description shown in the Claude directory.
+- `openai/`: the plugin for ChatGPT and Codex.
+  - `.codex-plugin/plugin.json`: the OpenAI manifest, with the icon `assets/icon.png`.
+  - `.mcp.json` and `skills/`: copies of the ones in `volubile/`. Change both copies in the same commit.
 
-Raise `version` in `volubile/.claude-plugin/plugin.json`, `volubile/.codex-plugin/plugin.json` and `metadata.version` in `volubile/skills/volubile/SKILL.md` on every release.
+Raise `version` in `volubile/.claude-plugin/plugin.json`, `openai/.codex-plugin/plugin.json` and `metadata.version` in both `skills/volubile/SKILL.md` on every release.
