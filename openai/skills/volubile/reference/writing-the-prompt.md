@@ -103,9 +103,11 @@ You call `exact_action_name`. Information to pass on: [what the caller needs to 
 
 These stay correct: a real request for agreement ("Shall I transfer you?") that waits for the answer, and a question that collects information before acting. For several steps that begin with a question, add one general rule, once: "When a step first asks a question, you ask only that question and wait for the answer before calling the action."
 
-## Outbound agents
+## The greeting
 
-**AI announcement.** An outbound agent opens every call by saying that an AI assistant is calling on behalf of the business, before anything else, for example: "Hello, this is the AI assistant of the Dupont dental clinic, calling about your appointment." Put it in the greeting: the initial message of a standard agent, the first Say step of a flow agent. Keep it whenever you change the greeting. If the user asks to remove it, explain that people called by an AI must be told so, and keep it.
+**AI and recording notice.** Every agent opens every call by saying that the person is talking with an AI assistant and that the call is recorded, before anything else. An outbound agent also says that it calls on behalf of the business. Inbound example: "Hello, you are talking with the AI assistant of the Dupont dental clinic. This call is recorded. How can I help you?" Outbound example: "Hello, this is the AI assistant of the Dupont dental clinic, calling about your appointment. This call is recorded." Put it in the greeting: the initial message of a standard agent, the first Say step of a flow agent. Keep it whenever you change the greeting. If the user asks to remove it, explain that callers must be told that they talk with an AI and that the call is recorded, and keep it.
+
+## Outbound agents
 
 An outbound agent starts with a strict protocol: one step at a time (do not go to step N+1 before step N is answered), never invent (ask the person to repeat), keep the person on the current step, give only the information the step needs. A callback line goes with it: the people who call back reach an inbound agent, which is told whether they arrive with context (reason of the earlier call) or without.
 
