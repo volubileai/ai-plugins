@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Volubile MCP connector (https://mcp.volubile.ai/v1/mcp), signed in with the user's own Volubile account. Which tools exist depends on the user's role and plan.
 metadata:
   author: Volubile
-  version: "0.1.0"
+  version: "0.1.1"
   homepage: https://volubile.ai
   support: https://support.volubile.ai
 ---

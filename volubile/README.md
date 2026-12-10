@@ -1,6 +1,6 @@
 # Volubile
 
-Volubile builds voice AI agents that answer your phone calls. This package connects Claude, ChatGPT and Codex to your Volubile account so you can review calls and manage your agents in a conversation.
+Volubile builds voice AI agents that answer your phone calls. This plugin connects Claude to your Volubile account so you can review calls and manage your agents in a conversation.
 
 ## What it does
 
@@ -16,7 +16,7 @@ A bundled skill teaches the assistant how to use these tools: which one to call,
 
 The first time you use it, you are sent to the Volubile sign-in page. Each operator signs in with their own Volubile account, no shared key or password is stored in this package. The assistant only sees what your account can see in the Volubile app.
 
-On Claude (chat, Cowork), add the Volubile connector from the Connectors tab of the plugin and sign in. On Team and Enterprise plans, an Owner adds it first. On ChatGPT Enterprise and Edu, a workspace admin must enable it first.
+On Claude (chat, Cowork), add the Volubile connector from the Connectors tab of the plugin and sign in. On Team and Enterprise plans, an Owner adds it first.
 
 ## Roles
 

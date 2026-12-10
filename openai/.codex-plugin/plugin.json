@@ -1,6 +1,6 @@
 {
   "name": "volubile",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Inspect calls and manage your Volubile voice agents: call logs, prompts, actions and knowledge sources.",
   "author": {
     "name": "Volubile",
@@ -15,8 +15,8 @@
     "developerName": "Volubile",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
-    "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "websiteURL": "https://volubile.ai",
     "supportURL": "https://support.volubile.ai",
     "privacyPolicyURL": "https://www.volubile.ai/en/legals#data-protection",
