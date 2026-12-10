@@ -37,7 +37,7 @@ The caller is unhappy, disagrees, or disputes something.
 ## Rules
 
 1. **Say each thing once.** Identity, tone and rules for every call go in `WHO YOU ARE` or `GENERAL BEHAVIOR`. Scenarios hold only scenarios. Never repeat the personality or a general rule inside a scenario.
-2. **Plain instructions to the agent.** Second person, present tense ("You ask...", "You wait for the answer"), one instruction per line. No emoji, no separator lines, no dashes in the text. Bold only for a rule that must never be broken.
+2. **Plain instructions to the agent.** Second person, present tense ("You ask...", "You wait for the answer"), one instruction per line. No emoji, no separator lines, no dashes in the text, no markup tags such as `<break>`: tags are removed before the voice speaks. Bold only for a rule that must never be broken.
 3. **Say the exact words only when they matter**: a legal notice, a refusal, a sentence the business imposes. Write them as `You say: "..."`. Everywhere else give the instruction and let the agent word it.
 4. **Keep it long enough.** A scenario that is too thin causes more errors than a prompt that is a little long. When the prompt grows past about 2000 tokens, move facts (prices, addresses, rules) into a knowledge source instead of cutting steps.
 5. **Never invent.** Include a rule that the agent does not answer when the answer is not in the prompt or in the information it was given, and never states a price, delay or promise that was not provided.
@@ -110,6 +110,8 @@ These stay correct: a real request for agreement ("Shall I transfer you?") that 
 ## Outbound agents
 
 An outbound agent starts with a strict protocol: one step at a time (do not go to step N+1 before step N is answered), never invent (ask the person to repeat), keep the person on the current step, give only the information the step needs. A callback line goes with it: the people who call back reach an inbound agent, which is told whether they arrive with context (reason of the earlier call) or without.
+
+When a phone's call screening answers (iPhone, Android), the agent answers it once from its prompt, without asking questions or giving personal details, then waits for the person. The user can add instructions for that moment in the "Call screener" card of the agent in the Volubile app, such as giving the business name and the reason for the call in one sentence. No tool sets them.
 
 ## Improving a prompt
 

@@ -16,11 +16,12 @@ A tool the user's role or plan does not allow is missing from the tool list. A V
 | Agent reading | `get_agent`, `get_agent_prompt`, `get_agent_post_processing`, `get_agent_voice`, `get_initial_message`, `get_agent_truepath`, `get_truepath_node`, `get_truepath_edge`, `get_truepath_global_node` | no | yes |
 | Agent writing | `create_agent`, `update_agent_name`, `update_agent_prompt`, `edit_agent_prompt`, `update_agent_voice`, `update_initial_message`, `replace_agent_post_processing`, `edit_truepath` | no | yes |
 | Actions | `list_pre_call_actions`, `list_live_call_actions`, `get_live_call_action`, `list_live_call_action_types`, `create_live_call_action`, `update_live_call_action`, `list_post_call_mail_actions`, `create_post_call_mail_action`, `update_post_call_mail_action` | no | yes |
+| Test scenarios | `list_test_cases`, `get_test_case`, `create_test_case`, `update_test_case`, `delete_test_case`, `list_test_runs` | no | only if the plan includes agent testing |
 | Integrations | `list_webhook_actions`, `create_webhook_action`, `update_webhook_action`, `get_connection_link`, and the `ap_` tools | no | yes, `get_connection_link`, `update_webhook_action` and the `ap_` tools only if the plan includes integrations |
 
 `create_webhook_action` can be listed on a plan without integrations. It then answers with a refusal sentence: relay it as it is.
 
-Two things have no tool here. Activating or deactivating an agent is done in the Volubile app, in the agent's settings, by an Admin of the workspace (an Editor cannot). Test scenarios are not available to workspace users. Send the user to the Volubile app or to https://support.volubile.ai.
+Two things have no tool here. Activating or deactivating an agent is done in the Volubile app, in the agent's settings, by an Admin of the workspace (an Editor cannot). Running a test scenario is done in the Volubile app: the tools write scenarios and read their results. Send the user to the Volubile app or to https://support.volubile.ai.
 
 ## What each write does
 
@@ -31,7 +32,7 @@ Two things have no tool here. Activating or deactivating an agent is done in the
 | `update_agent_prompt` | The whole general prompt |
 | `edit_agent_prompt` | Parts of the general prompt, by text replacement |
 | `update_agent_voice` | The voice and, optionally, the languages |
-| `update_initial_message` | The greeting of a standard agent |
+| `update_initial_message` | The greeting of a standard agent. Refused on a flow agent: change the greeting in its start step with `edit_truepath` |
 | `replace_agent_post_processing` | All labels and collected data, replaced in full |
 | `edit_truepath` | The conversation flow of a flow agent, including each step's prompt |
 
@@ -47,6 +48,8 @@ Two things have no tool here. Activating or deactivating an agent is done in the
 | `update_post_call_mail_action` | Replaces the name and settings. An active email changes for the next calls. |
 | `create_webhook_action` | Creates an action switched off and an empty workflow for it. The user finishes and switches it on in the app. |
 | `update_webhook_action` | Renames the workflow and replaces the trigger the agent sees. The change is in the workflow's draft: calls use it once the workflow is published. |
+| `create_test_case`, `update_test_case` | Saves a test scenario. Scenarios have no draft. See `reference/test-scenarios.md`. |
+| `delete_test_case` | Deletes a test scenario and its earlier versions. It cannot be undone. |
 
 **Workflow tools (`ap_` tools).** Reading tools change nothing. `ap_add_step`, `ap_update_step` and `ap_delete_step` change the workflow's draft. `ap_lock_and_publish` publishes the workflow and switches it on at once. `ap_test_flow` and `ap_test_step` run the workflow for real in a test environment: a step that writes to the user's calendar or CRM writes there. Ask before testing such a step. See `reference/actions-and-integrations.md`.
 
@@ -64,7 +67,7 @@ Two things have no tool here. Activating or deactivating an agent is done in the
 - `list_live_call_actions` gives each action's id, name, status and type. Read one in full with `get_live_call_action`. A workflow action's details come from `list_webhook_actions`.
 - `get_agent_prompt` says when the prompt has sections only Volubile admins can edit. Those sections are kept when the prompt is written back. Jinja blocks come fenced with three backticks and `jinja2`: keep the fences when writing the prompt back.
 - `list_voices` lists at most 50 voices and gives the total. When the total is higher, filter by `locales` (all of the agent's languages) and `provider`.
-- `update_agent_voice` keeps the agent's languages unless `locales` is given. Every language after the first adds a second speech recognizer to each call and raises the cost, so add one only when the user asks for it.
+- `update_agent_voice` keeps the agent's languages unless `locales` is given. Every language after the first adds a second speech recognizer to each call and raises the cost, so add one only when the user asks for it. For an ElevenLabs voice, `model` sets the speech model: to change only the model, send the current `voiceId` with it. Choosing another voice resets the model to that voice's default. `get_agent_voice` returns the model in use.
 
 ## Errors
 
@@ -72,6 +75,7 @@ Two things have no tool here. Activating or deactivating an agent is done in the
 | --- | --- |
 | `Resource not found` | The id is wrong, or the agent belongs to another workspace. Say so and ask the user to check the id. |
 | `Access denied` | The user's role or workspace does not allow it. |
+| `Unknown tool` or `Tool not found: ...` | The tool is not in the user's list, because of their role or plan. Do not call it again. |
 | `Invalid argument: ...` | The text says what to fix. Out of date name or version: read again. |
 | A sentence mentioning the plan or support | A refusal. Relay it as it is with its link. |
 | `Internal error` | Say it failed, do not retry in a loop, point to https://support.volubile.ai. |

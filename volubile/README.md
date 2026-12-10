@@ -8,6 +8,7 @@ Volubile builds voice AI agents that answer your phone calls. This plugin connec
 - Counts calls over a period.
 - Reads and edits the prompt, voice, initial message, post-call processing and conversation flow of an agent.
 - Creates agents and manages their live and post-call actions.
+- Writes test scenarios that simulate a call to an agent, and reads their results, when your plan includes agent testing.
 - Lists the voices and knowledge sources available to your account.
 
 A bundled skill teaches the assistant how to use these tools: which one to call, in which order, and how to read call logs.
@@ -46,7 +47,7 @@ Your role in Volubile decides what the assistant can do for you:
 | Editor | Everything a Viewer can do, plus read and edit agents (prompt, voice, initial message, post-call processing, conversation flow), create agents and manage their actions. |
 | Admin | Everything an Editor can do. Settings reserved to admins in the Volubile app stay reserved to them. |
 
-Some tools depend on the options of your plan, for example integrations. A tool you cannot use is not listed.
+Some tools depend on the options of your plan, for example integrations or agent testing. A tool you cannot use is not listed.
 
 ## Data
 
