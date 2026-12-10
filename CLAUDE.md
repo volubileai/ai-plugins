@@ -23,6 +23,8 @@ This repository is public. Everything in it is published in the Claude directory
 
 ## Layout
 
+The Claude directory compares the whole repository with the live version and refuses an image or font it does not need. Add no image or font anywhere in the repository.
+
 Each directory gets its own folder. The Claude directory refuses a folder that holds another tool's manifest or an instruction file, so this file and the OpenAI manifest stay outside `volubile/`.
 
 - `volubile/`: the plugin submitted to the Claude directory.
@@ -31,7 +33,7 @@ Each directory gets its own folder. The Claude directory refuses a folder that h
   - `skills/volubile/`: the skill, written for customers (Admin, Editor or Viewer of a Volubile workspace).
   - `README.md`: the listing description shown in the Claude directory.
 - `openai/`: the plugin for ChatGPT and Codex.
-  - `.codex-plugin/plugin.json`: the OpenAI manifest, with the icon `assets/icon.png`.
+  - `.codex-plugin/plugin.json`: the OpenAI manifest. Its icon `assets/icon.png` is not committed: copy `volubile/.claude-plugin/icon.png` there only in the ZIP sent to OpenAI.
   - `.mcp.json` and `skills/`: copies of the ones in `volubile/`. Change both copies in the same commit.
 
 Raise `version` in `volubile/.claude-plugin/plugin.json`, `openai/.codex-plugin/plugin.json` and `metadata.version` in both `skills/volubile/SKILL.md` on every release.
