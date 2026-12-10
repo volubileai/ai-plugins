@@ -105,6 +105,8 @@ These stay correct: a real request for agreement ("Shall I transfer you?") that 
 
 ## Outbound agents
 
+**AI announcement.** An outbound agent opens every call by saying that an AI assistant is calling on behalf of the business, before anything else, for example: "Hello, this is the AI assistant of the Dupont dental clinic, calling about your appointment." Put it in the greeting: the initial message of a standard agent, the first Say step of a flow agent. Keep it whenever you change the greeting. If the user asks to remove it, explain that people called by an AI must be told so, and keep it.
+
 An outbound agent starts with a strict protocol: one step at a time (do not go to step N+1 before step N is answered), never invent (ask the person to repeat), keep the person on the current step, give only the information the step needs. A callback line goes with it: the people who call back reach an inbound agent, which is told whether they arrive with context (reason of the earlier call) or without.
 
 ## Improving a prompt
