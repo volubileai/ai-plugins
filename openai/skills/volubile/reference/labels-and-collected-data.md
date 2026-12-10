@@ -33,5 +33,6 @@ An extractor collects one piece of information during the call: a name, a phone 
 - `replace_agent_post_processing` **replaces everything**. Read with `get_agent_post_processing` first and send everything that must stay: a block left out is emptied.
 - Send back the `id` of each existing item you keep, or it loses its identity. Leave the `id` out only for a new item.
 - The server rebuilds the system classifiers: send nothing for them.
+- The answer lists `removedLabelsStillUsed`: labels the write removed or renamed that a post-call email or a campaign still uses, with their names. The draft is saved anyway, but once it is published those emails no longer leave and those campaign retries no longer happen for that label. Tell the user which ones to update.
 - Write labels before any post-call email that uses them. The user publishes the labels before switching the email on.
 - Send the whole object as JSON, not as text.
