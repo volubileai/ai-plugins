@@ -12,6 +12,18 @@ Volubile builds voice AI agents that answer your phone calls. This plugin connec
 
 A bundled skill teaches the assistant how to use these tools: which one to call, in which order, and how to read call logs.
 
+## What the tools can send, publish or delete
+
+Most tools only read. These are the ones that change something:
+
+- **Drafts.** Changes to an agent's prompt, voice, greeting, call labels, collected data and conversation flow are saved as a draft. Calls do not change until you publish the draft in the Volubile app. The assistant cannot publish an agent.
+- **Send.** The assistant can set up what an agent sends: an email after calls (recipients, subject, conditions), a webhook that sends call data to a web address you choose, and the transfer of a live call to a phone number. A new action starts turned off, and you turn it on in the Volubile app. A change to an existing action, or to an agent's name, applies to the next calls at once.
+- **Publish and run workflows.** When your plan includes integrations, the assistant can build workflows that connect an agent to another tool, such as a calendar or a CRM. It can add, change and delete workflow steps, run a step or a whole workflow as a test, which really acts in the connected tool (for example it creates an event or sends a message), and publish a workflow so that it runs on live calls.
+- **Delete.** The assistant can delete a workflow step and an agent's test case, and remove call labels or collected data in a draft. It cannot delete an agent, a call or a recording.
+- **Never.** No tool pays or charges anything, and no tool changes users, roles, access or billing. Turning an agent on or off and setting up phone numbers stay in the Volubile app.
+
+The assistant asks you to confirm before each change.
+
 ## Outbound calls
 
 An outbound agent phones people on behalf of your business. Every outbound agent the assistant creates or edits opens its calls by saying that an AI assistant is calling on behalf of your business. The assistant keeps that sentence whenever it changes the greeting, and it refuses to remove it. Keep it too when you edit the greeting in the Volubile app.
