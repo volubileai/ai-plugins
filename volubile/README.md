@@ -28,7 +28,7 @@ The assistant asks you to confirm before each change.
 
 Your agents talk with people who do not use this plugin: the callers of an inbound agent and the people an outbound agent phones. Each call is transcribed, and its audio is recorded when recording is turned on for the agent. When you ask about a call, the assistant reads their phone number, the transcript, the summary and the data the agent collected. It never gets the audio.
 
-Every agent the assistant creates or edits tells these people at the start of each call that they are talking with an AI assistant and that the call is recorded. An outbound agent also says that it calls on behalf of your business. The assistant keeps these sentences whenever it changes the greeting, and it refuses to remove them. Keep them too when you edit the greeting in the Volubile app. You remain responsible for informing them as your local law requires, for example in your privacy notice.
+Every agent the assistant creates or edits tells these people at the start of each call that they are talking with an AI assistant and that the call may be recorded. An outbound agent also says that it calls on behalf of your business. The assistant keeps these sentences whenever it changes the greeting, and it refuses to remove them. Keep them too when you edit the greeting in the Volubile app. You remain responsible for informing them as your local law requires, for example in your privacy notice.
 
 ## Sign in
 

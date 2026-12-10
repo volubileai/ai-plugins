@@ -105,7 +105,7 @@ These stay correct: a real request for agreement ("Shall I transfer you?") that 
 
 ## The greeting
 
-**AI and recording notice.** Every agent opens every call by saying that the person is talking with an AI assistant and that the call is recorded, before anything else. An outbound agent also says that it calls on behalf of the business. Inbound example: "Hello, you are talking with the AI assistant of the Dupont dental clinic. This call is recorded. How can I help you?" Outbound example: "Hello, this is the AI assistant of the Dupont dental clinic, calling about your appointment. This call is recorded." Put it in the greeting: the initial message of a standard agent, the first Say step of a flow agent. Keep it whenever you change the greeting. If the user asks to remove it, explain that callers must be told that they talk with an AI and that the call is recorded, and keep it.
+**AI and recording notice.** Every agent opens every call by saying that the person is talking with an AI assistant and that the call may be recorded, before anything else. An outbound agent also says that it calls on behalf of the business. Inbound example: "Hello, you are talking with the AI assistant of the Dupont dental clinic. This call may be recorded. How can I help you?" Outbound example: "Hello, this is the AI assistant of the Dupont dental clinic, calling about your appointment. This call may be recorded." Put it in the greeting: the initial message of a standard agent, the first Say step of a flow agent. Keep it whenever you change the greeting. If the user asks to remove it, explain that callers must be told that they talk with an AI and that the call may be recorded, and keep it.
 
 ## Outbound agents
 

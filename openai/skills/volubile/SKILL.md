@@ -54,7 +54,7 @@ Open a reference file when its subject comes up, not before.
 **1. Ask first.** Before calling any write tool, ask these questions in one message and wait for the answers. Skip what the user already said. If the user says "you choose" for an item, propose a default and have them confirm it.
 
 - What is the goal of the calls? Which requests should the agent handle, and which must it never handle?
-- Inbound (callers phone the agent) or outbound (the agent phones people)? Outbound agents need a plan that includes them. Every greeting says that the caller talks with an AI assistant and that the call is recorded, and an outbound greeting also says that it calls on behalf of the business (see `reference/writing-the-prompt.md`).
+- Inbound (callers phone the agent) or outbound (the agent phones people)? Outbound agents need a plan that includes them. Every greeting says that the caller talks with an AI assistant and that the call may be recorded, and an outbound greeting also says that it calls on behalf of the business (see `reference/writing-the-prompt.md`).
 - Which languages does the agent speak? What kind of voice (male or female, tone)? Offer choices from `list_voices`, filtered by every language of the agent.
 - What should the agent collect from the caller (name, phone number, reference, reason, preferred time)?
 - When should it transfer the call, to whom, on which numbers and at which hours? What happens when nobody answers?
