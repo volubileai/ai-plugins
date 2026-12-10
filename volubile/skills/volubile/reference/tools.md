@@ -39,7 +39,7 @@ Two things have no tool here. Activating or deactivating an agent is done in the
 
 | Tool | Effect |
 | --- | --- |
-| `create_agent` | Creates an active agent with the workspace's default voice, no actions and nothing published. Needs a plan that includes outbound agents when the type is OUTBOUND. An outbound agent's greeting must say that an AI assistant is calling on behalf of the business. |
+| `create_agent` | Creates an active agent with the workspace's default voice, no actions and nothing published. Needs a plan that includes outbound agents when the type is OUTBOUND. The greeting must say that the caller talks with an AI assistant and that the call is recorded, and an outbound greeting also that it calls on behalf of the business. |
 | `update_agent_name` | Renames the agent now. Up to 100 characters. |
 | `create_live_call_action` | Creates an action switched off. The user switches it on in the app. Standard agents only: a flow agent gets the same capabilities as global nodes with `edit_truepath`. |
 | `update_live_call_action` | Replaces an action. An active action changes from the next call. On an active transfer, destinations and phone connection cannot change: the user switches the action off in the app first, or you create a new action. |
