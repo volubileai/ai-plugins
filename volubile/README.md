@@ -12,6 +12,10 @@ Volubile builds voice AI agents that answer your phone calls. This plugin connec
 
 A bundled skill teaches the assistant how to use these tools: which one to call, in which order, and how to read call logs.
 
+## Outbound calls
+
+An outbound agent phones people on behalf of your business. Every outbound agent the assistant creates or edits opens its calls by saying that an AI assistant is calling on behalf of your business. The assistant keeps that sentence whenever it changes the greeting, and it refuses to remove it. Keep it too when you edit the greeting in the Volubile app.
+
 ## Sign in
 
 The first time you use it, you are sent to the Volubile sign-in page. Each operator signs in with their own Volubile account, no shared key or password is stored in this package. The assistant only sees what your account can see in the Volubile app.
